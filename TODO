@@ -4,3 +4,8 @@ Todo:
   ☐ update resume via linked in comments
   ☐ split tech stack databases, tools and platforms
   ☐ add docker in tools
+  ☐ change LIVE button to link
+  ☐ add link in project card
+  ☐ add auto scroll hero portrait gallery, just barong and toga
+  ☐ change font of project card and its modal
+  ☐ change horizontal scrollable to not use native scroll in project modal, use shadcn maybe
