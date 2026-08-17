@@ -8,6 +8,7 @@ import {
     Maximize2,
 } from "lucide-react";
 import TechBadge from "@/components/TechBadge";
+import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { formatDomain } from "@/lib/url";
 import type { ProjectWithIndex, TechItem } from "@/types";
 
@@ -158,36 +159,40 @@ export default function ProjectModal({
                         )}
                     </div>
 
-                    {/* thumbnail strip */}
+                    {/* thumbnail strip — custom scrollbar, no native scroll */}
                     {hasMultiple && (
-                        <div className={`px-3 py-3 flex gap-2 overflow-x-auto
-                            ${darkMode ? "bg-neutral-950 border-t border-white/8" : "bg-slate-50 border-t border-slate-200"}`}>
-                            {selectedProject.screenshots.map((s, i) => (
-                                <button
-                                    key={i}
-                                    onClick={() => onSelectImage(i)}
-                                    aria-label={`Show screenshot ${i + 1}`}
-                                    className={`relative flex-shrink-0 w-20 h-12 rounded-md overflow-hidden cursor-pointer
-                                        transition-all duration-200
-                                        ${i === currentImageIndex
-                                            ? "ring-2 ring-orange-500 scale-[1.04]"
-                                            : "opacity-50 hover:opacity-100"
-                                        }`}
-                                >
-                                    <img src={s} alt="" className="w-full h-full object-cover" />
-                                </button>
-                            ))}
-                        </div>
+                        <ScrollArea
+                            className={`${darkMode ? "bg-neutral-950 border-t border-white/8" : "bg-slate-50 border-t border-slate-200"}`}
+                        >
+                            <div className="px-3 py-3 flex gap-2 w-max">
+                                {selectedProject.screenshots.map((s, i) => (
+                                    <button
+                                        key={i}
+                                        onClick={() => onSelectImage(i)}
+                                        aria-label={`Show screenshot ${i + 1}`}
+                                        className={`relative flex-shrink-0 w-20 h-12 rounded-md overflow-hidden cursor-pointer
+                                            transition-all duration-200
+                                            ${i === currentImageIndex
+                                                ? "ring-2 ring-orange-500 scale-[1.04]"
+                                                : "opacity-50 hover:opacity-100"
+                                            }`}
+                                    >
+                                        <img src={s} alt="" className="w-full h-full object-cover" />
+                                    </button>
+                                ))}
+                            </div>
+                            <ScrollBar orientation="horizontal" />
+                        </ScrollArea>
                     )}
                 </div>
 
                 {/* ── RIGHT — content ──────────────────────────────────── */}
                 <aside
-                    className={`lg:col-span-5 flex flex-col max-h-[94vh] lg:max-h-none overflow-y-auto
+                    className={`lg:col-span-5 flex flex-col min-h-0 max-h-[94vh] lg:max-h-none
                         ${darkMode ? "bg-neutral-950" : "bg-white"}`}
                 >
-                    {/* sticky breadcrumb (right-padded to clear floating close button) */}
-                    <div className={`sticky top-0 z-20 pl-6 pr-16 py-4 backdrop-blur-xl
+                    {/* breadcrumb — fixed top bar (right-padded to clear floating close button) */}
+                    <div className={`flex-shrink-0 pl-6 pr-16 py-4 backdrop-blur-xl
                         flex items-center justify-between
                         ${darkMode
                             ? "bg-neutral-950/85 border-b border-white/8"
@@ -220,8 +225,9 @@ export default function ProjectModal({
                         </div>
                     </div>
 
-                    {/* body */}
-                    <div className="flex-1 px-6 py-6 space-y-6">
+                    {/* body — scrolls between the fixed header & footer */}
+                    <ScrollArea className="flex-1 min-h-0">
+                    <div className="px-6 py-6 space-y-6">
                         <div>
                             <h2
                                 className={`text-2xl md:text-3xl font-bold leading-tight
@@ -309,9 +315,10 @@ export default function ProjectModal({
                             </>
                         )}
                     </div>
+                    </ScrollArea>
 
-                    {/* keyboard hints footer */}
-                    <div className={`mono text-[10px] uppercase tracking-widest px-6 py-3 flex flex-wrap gap-x-4 gap-y-1
+                    {/* keyboard hints footer — fixed bottom bar */}
+                    <div className={`flex-shrink-0 mono text-[10px] uppercase tracking-widest px-6 py-3 flex flex-wrap gap-x-4 gap-y-1
                         ${darkMode
                             ? "bg-white/[0.02] border-t border-white/8 text-stone-500"
                             : "bg-slate-50 border-t border-slate-200 text-slate-400"}`}>
