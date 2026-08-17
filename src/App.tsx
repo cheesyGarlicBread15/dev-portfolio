@@ -1,8 +1,8 @@
 import { useState, useEffect, useMemo, useRef } from "react";
 import { createPortal } from "react-dom";
-import { ArrowDown, Terminal, Menu, X, FileText } from "lucide-react";
+import { ArrowDown, Terminal, Menu, X, FileText, ChevronLeft, ChevronRight } from "lucide-react";
 
-import DeveloperProfile from "@/assets/profiles/profile-barong.jpg";
+import { heroPortraits } from "@/data/portraits";
 
 import { getTechCategories } from "@/data/techStack";
 import { getSocials } from "@/data/socials";
@@ -447,6 +447,12 @@ function Hero({ darkMode, socials }: HeroProps) {
     ? "from-orange-400 via-amber-300 to-red-300"
     : "from-orange-600 via-amber-500 to-red-500";
 
+  /* manually-cycled portrait gallery — scales with heroPortraits */
+  const [portraitIndex, setPortraitIndex] = useState(0);
+  const portraitCount = heroPortraits.length;
+  const showPortrait = (i: number) =>
+    setPortraitIndex(((i % portraitCount) + portraitCount) % portraitCount);
+
   return (
     <section
       id="home"
@@ -582,15 +588,65 @@ function Hero({ darkMode, socials }: HeroProps) {
               <div className={`absolute -bottom-3 -right-3 w-12 h-12 border-b-2 border-r-2 rounded-br-xl
                 ${darkMode ? "border-red-400/60" : "border-red-500/60"}`} />
 
-              {/* portrait */}
+              {/* portrait — auto-cycling gallery */}
               <div className={`relative rounded-2xl overflow-hidden
                 ${darkMode ? "ring-1 ring-white/10" : "ring-1 ring-slate-200"}
                 shadow-2xl`}>
-                <img
-                  src={DeveloperProfile}
-                  alt="Daven Alajid"
-                  className="w-full aspect-[4/5] object-cover object-top"
-                />
+                <div className="relative w-full aspect-[4/5]">
+                  {heroPortraits.map((p, i) => (
+                    <img
+                      key={p.src}
+                      src={p.src}
+                      alt={p.alt}
+                      aria-hidden={i !== portraitIndex}
+                      className={`absolute inset-0 w-full h-full object-cover object-top
+                        transition-opacity duration-[1200ms] ease-in-out
+                        ${i === portraitIndex ? "opacity-100" : "opacity-0"}`}
+                    />
+                  ))}
+                </div>
+
+                {/* prev / next nav + dots (only when there's more than one) */}
+                {portraitCount > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      aria-label="Previous portrait"
+                      onClick={() => showPortrait(portraitIndex - 1)}
+                      className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 flex items-center justify-center
+                        rounded-full backdrop-blur-md bg-black/45 border border-white/15 text-white
+                        transition-all duration-150 hover:bg-black/70 hover:scale-110 cursor-pointer"
+                    >
+                      <ChevronLeft className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      aria-label="Next portrait"
+                      onClick={() => showPortrait(portraitIndex + 1)}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 flex items-center justify-center
+                        rounded-full backdrop-blur-md bg-black/45 border border-white/15 text-white
+                        transition-all duration-150 hover:bg-black/70 hover:scale-110 cursor-pointer"
+                    >
+                      <ChevronRight className="w-4 h-4" />
+                    </button>
+
+                    <div className="absolute top-3 right-3 flex gap-1.5">
+                      {heroPortraits.map((p, i) => (
+                        <button
+                          key={p.src}
+                          type="button"
+                          aria-label={`Show portrait ${i + 1}`}
+                          onClick={() => setPortraitIndex(i)}
+                          className={`h-1.5 rounded-full backdrop-blur-md transition-all duration-300 cursor-pointer
+                            ${i === portraitIndex
+                              ? "w-5 bg-white"
+                              : "w-1.5 bg-white/50 hover:bg-white/80"}`}
+                        />
+                      ))}
+                    </div>
+                  </>
+                )}
+
                 {/* tag overlay */}
                 <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
                   <span className={`mono text-[10px] uppercase tracking-widest px-2.5 py-1 rounded-md
