@@ -84,7 +84,7 @@ export default function FeaturedProject({
                         </div>
 
                         <h3
-                            className={`text-3xl md:text-4xl font-extrabold mb-4 tracking-tight leading-tight
+                            className={`text-3xl md:text-4xl font-bold mb-4 tracking-tight leading-tight
                                 ${darkMode ? "text-white" : "text-slate-900"}`}
                         >
                             {project.name}

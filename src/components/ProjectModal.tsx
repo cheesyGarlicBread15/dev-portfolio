@@ -224,7 +224,7 @@ export default function ProjectModal({
                     <div className="flex-1 px-6 py-6 space-y-6">
                         <div>
                             <h2
-                                className={`text-2xl md:text-3xl font-extrabold tracking-tight leading-tight
+                                className={`text-2xl md:text-3xl font-bold leading-tight
                                     ${darkMode ? "text-white" : "text-slate-900"}`}
                             >
                                 {selectedProject.name}
