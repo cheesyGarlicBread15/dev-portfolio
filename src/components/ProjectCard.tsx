@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import TechBadge from "@/components/TechBadge";
+import { formatDomain } from "@/lib/url";
 import type { Project, TechItem } from "@/types";
 
 interface ProjectCardProps {
@@ -18,6 +19,7 @@ export default function ProjectCard({
     index = 0,
 }: ProjectCardProps) {
     const num = String(index + 2).padStart(2, "0"); // 01 is reserved for the featured
+    const websiteLink = project.links.find((l) => l.type !== "GitHub");
 
     return (
         <article
@@ -115,6 +117,23 @@ export default function ProjectCard({
                         </span>
                     )}
                 </div>
+
+                {websiteLink && (
+                    <a
+                        href={websiteLink.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className={`group/link inline-flex items-center gap-1 text-xs font-medium w-fit
+                            transition-colors duration-200
+                            ${darkMode
+                                ? "text-orange-300 hover:text-orange-200"
+                                : "text-orange-600 hover:text-orange-700"}`}
+                    >
+                        {formatDomain(websiteLink.url)}
+                        <ArrowUpRight className="w-3 h-3 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
+                    </a>
+                )}
             </div>
         </article>
     );

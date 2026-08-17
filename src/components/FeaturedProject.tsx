@@ -1,5 +1,6 @@
 import { ArrowUpRight, Github } from "lucide-react";
 import TechBadge from "@/components/TechBadge";
+import { formatDomain } from "@/lib/url";
 import type { Project, TechItem } from "@/types";
 
 interface FeaturedProjectProps {
@@ -109,33 +110,44 @@ export default function FeaturedProject({
                         </div>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-3">
-                        {project.links.map((l, i) => (
-                            <a
-                                key={i}
-                                href={l.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                onClick={(e) => e.stopPropagation()}
-                                className={`group/btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold
-                                    transition-all duration-200 hover:scale-[1.03]
-                                    ${l.type === "GitHub"
-                                        ? darkMode
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                        {project.links.map((l, i) =>
+                            l.type === "GitHub" ? (
+                                <a
+                                    key={i}
+                                    href={l.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    onClick={(e) => e.stopPropagation()}
+                                    className={`group/btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold
+                                        transition-all duration-200 hover:scale-[1.03]
+                                        ${darkMode
                                             ? "bg-white/5 border border-white/10 text-stone-200 hover:bg-white/10"
                                             : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50"
-                                        : darkMode
-                                            ? "bg-white text-slate-900 hover:bg-stone-100"
-                                            : "bg-slate-900 text-white hover:bg-slate-800"
-                                    }`}
-                            >
-                                {l.type === "GitHub" ? (
+                                        }`}
+                                >
                                     <Github className="w-4 h-4" />
-                                ) : (
-                                    <ArrowUpRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
-                                )}
-                                {l.type === "GitHub" ? "Source" : "Live"}
-                            </a>
-                        ))}
+                                    Source
+                                </a>
+                            ) : (
+                                <a
+                                    key={i}
+                                    href={l.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    onClick={(e) => e.stopPropagation()}
+                                    className={`group/btn inline-flex items-center gap-1.5 text-sm font-medium
+                                        border-b transition-colors duration-200
+                                        ${darkMode
+                                            ? "text-orange-300 border-orange-300/30 hover:border-orange-300"
+                                            : "text-orange-600 border-orange-500/30 hover:border-orange-600"
+                                        }`}
+                                >
+                                    {formatDomain(l.url)}
+                                    <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+                                </a>
+                            )
+                        )}
 
                         <span className={`mono text-[10px] uppercase tracking-widest ml-auto
                             ${darkMode ? "text-stone-600" : "text-slate-400"}`}>

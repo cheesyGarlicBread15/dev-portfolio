@@ -8,6 +8,7 @@ import {
     Maximize2,
 } from "lucide-react";
 import TechBadge from "@/components/TechBadge";
+import { formatDomain } from "@/lib/url";
 import type { ProjectWithIndex, TechItem } from "@/types";
 
 interface ProjectModalProps {
@@ -299,7 +300,7 @@ export default function ProjectModal({
                                                     ) : (
                                                         <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
                                                     )}
-                                                    {isGithub ? "Source" : "Visit Live"}
+                                                    {isGithub ? "Source" : formatDomain(link.url)}
                                                 </a>
                                             );
                                         })}
