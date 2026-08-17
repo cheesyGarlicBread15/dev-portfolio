@@ -43,12 +43,17 @@ export const getTechCategories = (darkMode: boolean): TechCategory[] => [
         ],
     },
     {
-        label: "Databases, Tools & Platforms",
+        label: "Databases",
         items: [
             { name: "MySQL", icon: MysqlLogo },
             { name: "PostgreSQL", icon: PostgresqlLogo },
             { name: "Firebase", icon: FirebaseLogo },
             { name: "Supabase", icon: SupabaseLogo },
+        ],
+    },
+    {
+        label: "Tools & Platforms",
+        items: [
             { name: "Git", icon: GitLogo },
             { name: "GitHub", icon: darkMode ? GithubWhiteLogo : GithubDarkLogo },
             { name: "Vercel", icon: darkMode ? VercelWhiteLogo : VercelDarkLogo },
