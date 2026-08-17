@@ -6,6 +6,6 @@ Todo:
   ✔ add docker in tools @done(26-08-17 19:28)
   ✔ add link in project card @done(26-08-17 19:35)
   ✔ change LIVE button to link @done(26-08-17 19:35)
-  ☐ add auto scroll hero portrait gallery, just barong and toga
-  ☐ change font of project card and its modal
-  ☐ change horizontal scrollable to not use native scroll in project modal, use shadcn maybe
+  ✔ add auto scroll hero portrait gallery, just barong and toga @done(26-08-17 20:02)
+  ✔ change font of project card and its modal @done(26-08-17 20:02)
+  ✔ change horizontal scrollable to not use native scroll in project modal, use shadcn maybe @done(26-08-17 20:02)
