@@ -38,7 +38,7 @@ const LinkedInIcon = ({ darkMode }: { darkMode: boolean }) => (
 export const getSocials = (darkMode: boolean): Social[] => [
   {
     label: "GitHub",
-    url: "https://github.com/cheesyGarlicBread15",
+    url: "https://github.com/daven-03",
     icon: darkMode ? GithubWhiteLogo : GithubDarkLogo,
     isImg: true,
     component: null,
